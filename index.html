@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Decoder</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Courier New', monospace;
+        background: linear-gradient(135deg, #1e1b4b, #312e81);
+        color: #e5e7eb;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 440px;
+        background: #020617;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 0 40px rgba(167, 139, 250, 0.25);
+        position: relative;
+    }
+
+    .top {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+
+    .red { background: #ef4444; }
+    .yellow { background: #facc15; }
+    .green { background: #22c55e; }
+
+    .screen {
+        background: #020617;
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        padding: 16px;
+        min-height: 300px;
+        font-size: 14px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        cursor: pointer;
+    }
+
+    .btn {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f472b6, #a78bfa);
+        color: #020617;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .countdown {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 13px;
+        color: #c7d2fe;
+    }
+
+    .hint {
+        text-align: center;
+        margin-top: 6px;
+        font-size: 12px;
+        color: #94a3b8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="top">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+    </div>
+
+    <div id="screen" class="screen" onclick="revealSurprise()">
+> System online...
+> Waiting for decode command...
+    </div>
+
+    <button class="btn" onclick="decode()">Decode Message</button>
+
+    <div id="countdown" class="countdown"></div>
+    <div id="hint" class="hint"></div>
+</div>
+
+<script>
+const screen = document.getElementById("screen");
+const hint = document.getElementById("hint");
+
+let decoded = false;
+let surpriseShown = false;
+
+function typeText(text, speed = 26) {
+    screen.textContent = "";
+    let i = 0;
+    const interval = setInterval(() => {
+        screen.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+    }, speed);
+}
+
+function decode() {
+    decoded = true;
+    surpriseShown = false;
+
+    const message = `
+> Decoding status...
+> Please wait ✓
+
+STATUS REPORT
+--------------------
+Name        : Samikshya
+Role        : Best Friend
+Trust Level : 5÷0
+Care Level  : 10000%
+Intent      : Pure
+
+> Recovering incomplete messages...
+> Some parts were never sent...
+
+Me   : can i be yours?
+
+You  : sorry bro i can't be yours
+       because i am already yours
+
+Me   : then i'll take care of
+       what we already have...
+
+> Saved successfully ✓
+
+New Year Message 🎆
+--------------------
+Happy New Year 🥂✨
+Having you as my best friend is already a blessing…
+loving you makes it even more special.
+I wish this year gives you endless smiles, peace, and all the love you deserve. 
+Thank you for being you.
+
+Happy New Year 🫶✨
+`;
+    typeText(message);
+    hint.textContent = "Tap anywhere inside the message 💛";
+}
+
+function revealSurprise() {
+    if (!decoded || surpriseShown) return;
+
+    surpriseShown = true;
+    screen.textContent += `
+
+> Final note unlocked 💛
+-------------------------
+No matter what changes,
+this friendship stays.
+
+Always cheering for you.
+Always here.
+`;
+    hint.textContent = "";
+}
+
+// Countdown
+function updateCountdown() {
+    const now = new Date();
+    const nextYear = new Date(now.getFullYear() + 1, 0, 1);
+    const diff = nextYear - now;
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerText =
+        `New Year Countdown: ${d}d ${h}h ${m}m ${s}s`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
